@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Award, CheckCircle2, ChevronLeft, ChevronRight, Heart, ShieldCheck, X, ZoomIn, Eye, Share2 } from "lucide-react";
+import { ArrowLeft, Award, CheckCircle2, ChevronLeft, ChevronRight, Heart, MessageCircle, ShieldCheck, Truck, X, ZoomIn, Eye, Share2 } from "lucide-react";
+import { getWhatsAppEnquiryUrl } from "@/config/constants";
 import HomeNav from "@/components/home/HomeNav";
 import MainLayout from "@/components/layouts/MainLayout";
 import { Button } from "@/components/ui/button";
@@ -550,10 +551,14 @@ const ArtworkDetails = () => {
               </div>
 
               <div className="border-b border-border-faint py-5 sm:py-7">
-                <div className="mb-2 text-[11px] uppercase tracking-[0.14em] text-[#555]">Investment value</div>
+                <div className="mb-2 text-[11px] uppercase tracking-[0.14em] text-[#555]">Price</div>
                 <div className="text-[30px] sm:text-[36px] font-medium tracking-[-0.03em] text-gold">
                   <Price amount={artwork.price} />
                 </div>
+                <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-verified">
+                  <Truck className="h-3.5 w-3.5" aria-hidden="true" />
+                  Free insured pan-India shipping · 7-day return guarantee
+                </p>
               </div>
 
               <div className="border-b border-border-faint py-5 sm:py-7">
@@ -672,8 +677,26 @@ const ArtworkDetails = () => {
                       className="h-12 w-full rounded-[6px] border-border-subtle bg-transparent text-[13px] text-[#aaa] hover:border-gold/40 hover:bg-transparent hover:text-gold"
                       onClick={handleAddToCart}
                     >
-                      Add to collection
+                      Add to cart
                     </Button>
+                    <a
+                      href={getWhatsAppEnquiryUrl(
+                        `Hi Fameuxarte, I'm interested in "${artwork.title}" by ${artistName} (₹${artwork.price?.toLocaleString("en-IN")}). Can you help with a room preview or framing details? ${typeof window !== "undefined" ? window.location.href : ""}`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("whatsapp_enquiry_clicked", {
+                          artwork_id: artwork.id,
+                          artwork_title: artwork.title,
+                          price: artwork.price,
+                        })
+                      }
+                      className="inline-flex h-12 w-full items-center justify-center rounded-[6px] border border-emerald-500/30 bg-emerald-500/10 text-[13px] font-medium text-emerald-400 transition-colors hover:bg-emerald-500/20"
+                    >
+                      <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+                      Enquire / Room Preview on WhatsApp
+                    </a>
                     <Button
                       id="share-artwork-button-desktop"
                       size="lg"
@@ -685,6 +708,20 @@ const ArtworkDetails = () => {
                       <Share2 className="mr-2 h-4 w-4" aria-hidden="true" />
                       Share Artwork
                     </Button>
+                    <div className="rounded-[8px] border border-border-subtle bg-surface-2 p-4 space-y-2 text-[12px] text-[#888]">
+                      <div className="flex items-center gap-2">
+                        <Truck className="h-3.5 w-3.5 text-gold shrink-0" />
+                        <span>Free insured doorstep delivery across India</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Award className="h-3.5 w-3.5 text-gold shrink-0" />
+                        <span>Includes signed Certificate of Authenticity</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <ShieldCheck className="h-3.5 w-3.5 text-gold shrink-0" />
+                        <span>7-day return policy for damage or mismatch</span>
+                      </div>
+                    </div>
                   </>
                 )}
               </div>
@@ -745,8 +782,27 @@ const ArtworkDetails = () => {
                   navigate("/checkout");
                 }}
               >
-                Collect this work
+                Buy now
               </Button>
+              <a
+                href={getWhatsAppEnquiryUrl(
+                  `Hi Fameuxarte, I'm interested in "${artwork.title}" by ${artistName} (₹${artwork.price?.toLocaleString("en-IN")}). ${typeof window !== "undefined" ? window.location.href : ""}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("whatsapp_enquiry_clicked", {
+                    artwork_id: artwork.id,
+                    artwork_title: artwork.title,
+                    price: artwork.price,
+                    source: "mobile_sticky",
+                  })
+                }
+                aria-label="Enquire on WhatsApp"
+                className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 transition-colors hover:bg-emerald-500/20"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              </a>
               <Button
                 size="lg"
                 variant="outline"

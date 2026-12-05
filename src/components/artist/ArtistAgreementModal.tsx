@@ -107,7 +107,7 @@ Welcome to Fameuxarte. By listing your artwork on our platform, you agree to the
 1. Copyright and Ownership: You must be the sole creator of the artwork and hold all necessary copyrights to list it.
 2. Authenticity: You guarantee that the artwork is an original creation and not a reproduction or unauthorized copy.
 3. Fulfillment: You agree to package the artwork securely according to professional standards and ship it within the timeframe specified upon sale.
-4. Commission: Fameuxarte will retain a standard commission on all sales as outlined in our fee schedule.
+4. Commission: Fameuxarte retains a flat 30% marketplace commission on all completed sales (70% artist payout after the 7-day buyer inspection window). Shipping is included in the listed price with free insured delivery.
 5. Accuracy: All descriptions, dimensions, and images provided must accurately represent the physical artwork.
 
 This agreement acts as a binding contract between you (the Artist) and Fameuxarte.`}
@@ -175,8 +175,8 @@ This agreement acts as a binding contract between you (the Artist) and Fameuxart
                   </div>
                 </div>
                 <div className="text-sm">
-                  <p className="font-medium text-linen">Commission and Terms</p>
-                  <p className="text-xs text-[#666]">I agree to Fameuxarte's commission structure and marketplace policies.</p>
+                  <p className="font-medium text-linen">Commission and Terms (30% Platform / 70% Artist)</p>
+                  <p className="text-xs text-[#666]">I agree to Fameuxarte's 30% marketplace commission and fulfillment policies.</p>
                 </div>
               </label>
             </div>

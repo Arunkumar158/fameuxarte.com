@@ -68,13 +68,10 @@ const Navbar = () => {
                 <span className="relative">For Artists</span>
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-brand-gold via-white to-brand-gold group-hover:w-full transition-all duration-300"></span>
               </Link>
-              <button 
-                className="text-sm sm:text-base relative group cursor-pointer"
-                onClick={() => alert("ArtGuard AI verification is coming soon. We're building an authenticity layer for every listed artwork.")}
-              >
-                <span className="relative">ArtGuard</span>
+              <Link to="/trust" className="text-sm sm:text-base relative group">
+                <span className="relative">Authenticity</span>
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-brand-gold via-white to-brand-gold group-hover:w-full transition-all duration-300"></span>
-              </button>
+              </Link>
               <Link to="/blog" className="text-sm sm:text-base relative group">
                 <span className="relative">Journal</span>
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-brand-gold via-white to-brand-gold group-hover:w-full transition-all duration-300"></span>

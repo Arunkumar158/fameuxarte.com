@@ -45,30 +45,30 @@ const DefaultVisual = () => (
     <div className="max-w-xl">
       <div className="mb-8">
         <span className="inline-block text-[10px] tracking-[0.14em] uppercase text-verified bg-verified/10 border border-verified/20 px-3 py-1 rounded-full mb-6">
-          ArtGuard™ Verified Platform
+          Curated Original Art
         </span>
       </div>
 
       <h2 className="text-[32px] font-medium text-linen tracking-[-0.025em] leading-[1.2] mb-4">
-        Trust Infrastructure for the Future of Art
+        Original Art for Modern Homes &amp; Interiors
       </h2>
 
       <p className="text-[15px] text-[#888] leading-[1.75] mb-8">
-        ArtGuard™ combines AI-powered artwork analysis, artist verification, and provenance tracking to ensure original human creativity is protected.
+        Every artwork on Fameuxarte is personally vetted, ships with a signed Certificate of Authenticity, and is covered by free insured delivery and 7-day returns.
       </p>
 
       <div className="grid grid-cols-3 gap-6 pt-6 border-t border-border-faint">
         <div>
-          <div className="text-[14px] font-medium text-linen tracking-[-0.01em] mb-1">AI Analysis</div>
-          <div className="text-[11px] text-[#666]">Artwork authenticity check</div>
+          <div className="text-[14px] font-medium text-linen tracking-[-0.01em] mb-1">Free Shipping</div>
+          <div className="text-[11px] text-[#666]">Insured pan-India delivery</div>
         </div>
         <div>
           <div className="text-[14px] font-medium text-linen tracking-[-0.01em] mb-1">Artist Review</div>
-          <div className="text-[11px] text-[#666]">Vetted identity & portfolio</div>
+          <div className="text-[11px] text-[#666]">Vetted identity &amp; portfolio</div>
         </div>
         <div>
-          <div className="text-[14px] font-medium text-linen tracking-[-0.01em] mb-1">Provenance</div>
-          <div className="text-[11px] text-[#666]">Transparent lineage</div>
+          <div className="text-[14px] font-medium text-linen tracking-[-0.01em] mb-1">7-Day Returns</div>
+          <div className="text-[11px] text-[#666]">Damage or mismatch cover</div>
         </div>
       </div>
     </div>

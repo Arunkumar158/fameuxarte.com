@@ -162,8 +162,8 @@ const Auth = () => {
       <div className="mt-6 text-center">
         <p className="text-[11px] text-[#555]">
           {isLogin
-            ? "Secured by ArtGuard - Your data is encrypted"
-            : "ArtGuard™ verified platform - Built for authentic art & verified artists"}
+            ? "Encrypted & secure sign-in"
+            : "Hand-curated original art • Free insured shipping • 7-day returns"}
         </p>
       </div>
     </AuthLayout>

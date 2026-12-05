@@ -1,14 +1,18 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import MainLayout from "@/components/layouts/MainLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { formatCurrency } from "@/lib/utils";
 import HomeNav from "@/components/home/HomeNav";
 import { trackEvent, trackPageViewed } from "@/lib/analytics";
+import { getWhatsAppEnquiryUrl } from "@/config/constants";
 import { useQuery } from "@tanstack/react-query";
 // Razorpay payment response interface
 interface RazorpayPaymentResponse {
@@ -25,9 +29,21 @@ interface OrderItemRequest {
   price: number; // in rupees
 }
 
+interface ShippingAddress {
+  full_name: string;
+  phone: string;
+  line1: string;
+  line2: string;
+  city: string;
+  state: string;
+  postal_code: string;
+  country: string;
+}
+
 interface CreateOrderRequest {
   items: OrderItemRequest[];
   totalAmount: number; // in rupees, NOT paise
+  shippingAddress?: ShippingAddress;
 }
 
 // Backend order creation response interface (matches create-order Edge Function)
@@ -65,11 +81,50 @@ declare global {
 
 const Checkout = () => {
   const { items, removeFromCart } = useCart();
-  const { session } = useAuth();
+  const { session, user } = useAuth();
+  const { currency } = useCurrency();
   const [isProcessing, setIsProcessing] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [shippingAddress, setShippingAddress] = useState<ShippingAddress>({
+    full_name: "",
+    phone: "",
+    line1: "",
+    line2: "",
+    city: "",
+    state: "",
+    postal_code: "",
+    country: "India",
+  });
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  // Pre-fill default shipping address if the user has one saved
+  useEffect(() => {
+    const loadDefaultAddress = async () => {
+      if (!user) return;
+      const { data } = await supabase
+        .from("addresses")
+        .select("full_name, phone, line1, line2, city, state, postal_code, country")
+        .eq("user_id", user.id)
+        .order("is_default", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (data) {
+        setShippingAddress({
+          full_name: data.full_name || "",
+          phone: data.phone || "",
+          line1: data.line1 || "",
+          line2: data.line2 || "",
+          city: data.city || "",
+          state: data.state || "",
+          postal_code: data.postal_code || "",
+          country: data.country || "India",
+        });
+      }
+    };
+    loadDefaultAddress();
+  }, [user]);
   
   const { data: legalVersions } = useQuery({
     queryKey: ['legal-versions-checkout'],
@@ -152,10 +207,51 @@ const Checkout = () => {
         toast({
           variant: "destructive",
           title: "Authentication Required",
-          description: "Please sign in to proceed with secure acquisition.",
+          description: "Please sign in to proceed with checkout.",
         });
         navigate('/auth');
         return;
+      }
+
+      // Step 2b: Validate shipping address
+      if (
+        !shippingAddress.full_name.trim() ||
+        !shippingAddress.phone.trim() ||
+        !shippingAddress.line1.trim() ||
+        !shippingAddress.city.trim() ||
+        !shippingAddress.state.trim() ||
+        !shippingAddress.postal_code.trim()
+      ) {
+        toast({
+          variant: "destructive",
+          title: "Shipping Address Required",
+          description: "Please enter your full name, phone number, and complete delivery address.",
+        });
+        return;
+      }
+
+      // Save address for future orders (non-blocking)
+      if (user) {
+        const { count } = await supabase
+          .from("addresses")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", user.id);
+
+        if (!count) {
+          await supabase.from("addresses").insert({
+            user_id: user.id,
+            label: "Home",
+            full_name: shippingAddress.full_name.trim(),
+            phone: shippingAddress.phone.trim(),
+            line1: shippingAddress.line1.trim(),
+            line2: shippingAddress.line2.trim() || null,
+            city: shippingAddress.city.trim(),
+            state: shippingAddress.state.trim(),
+            postal_code: shippingAddress.postal_code.trim(),
+            country: shippingAddress.country || "India",
+            is_default: true,
+          });
+        }
       }
 
       console.log('✅ User session validated');
@@ -283,7 +379,8 @@ const Checkout = () => {
       // Step 4: Prepare request body according to backend contract
       const requestBody: CreateOrderRequest = {
         items: formattedItems,
-        totalAmount: totalAmount // in rupees, NOT paise
+        totalAmount: totalAmount, // in rupees, NOT paise
+        shippingAddress,
       };
 
       console.log('📤 Request payload:', {
@@ -644,13 +741,24 @@ title: "Acquisition Cancelled",
         {/* Content */}
         <main className="mx-auto max-w-2xl px-4 sm:px-6 py-6 sm:py-10">
           <div className="space-y-4 sm:space-y-6">
+            {!session && (
+              <div className="rounded-[10px] border border-gold/30 bg-gold/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-[13px] text-linen">
+                  Sign in or create an account to save your delivery address and track your order.
+                </p>
+                <Button asChild size="sm" className="bg-linen text-obsidian hover:bg-gold shrink-0">
+                  <Link to="/auth">Sign in / Register</Link>
+                </Button>
+              </div>
+            )}
+
             {/* Order summary card */}
             <div className="rounded-[10px] border border-border-subtle bg-surface-2 p-4 sm:p-6">
               <h2 className="mb-4 text-[16px] sm:text-[18px] font-medium tracking-[-0.02em] text-linen">
-                Acquisition Summary
+                Order Summary
               </h2>
               {items.length === 0 ? (
-                <p className="text-[14px] text-stone">Your collection is empty.</p>
+                <p className="text-[14px] text-stone">Your cart is empty.</p>
               ) : (
                 <>
                   <div className="space-y-3">
@@ -664,20 +772,124 @@ title: "Acquisition Cancelled",
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-border-faint pt-4">
-                    <span className="text-[13px] text-stone">Total investment</span>
+                  <div className="mt-4 flex items-center justify-between text-[13px] text-stone">
+                    <span>Insured Pan-India Shipping</span>
+                    <span className="text-verified font-medium">Free</span>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-border-faint pt-4">
+                    <span className="text-[13px] text-stone">Total (INR)</span>
                     <span className="text-[22px] font-semibold tracking-[-0.02em] text-gold">{formatCurrency(totalAmount)}</span>
                   </div>
+                  {currency.code !== "INR" && (
+                    <p className="mt-2 text-[11px] text-[#888]">
+                      Display prices are shown in {currency.code} for convenience. Razorpay processes checkout in INR ({formatCurrency(totalAmount)}).
+                    </p>
+                  )}
                 </>
               )}
+            </div>
+
+            {/* Shipping Address Form */}
+            <div className="rounded-[10px] border border-border-subtle bg-surface-2 p-4 sm:p-6">
+              <h2 className="mb-4 text-[16px] sm:text-[18px] font-medium tracking-[-0.02em] text-linen">
+                Delivery Address (India)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="ship_full_name" className="text-[12px] text-stone mb-1.5 block">Full Name *</Label>
+                  <Input
+                    id="ship_full_name"
+                    value={shippingAddress.full_name}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, full_name: e.target.value }))}
+                    placeholder="Recipient full name"
+                    className="bg-obsidian border-border-subtle text-linen"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="ship_phone" className="text-[12px] text-stone mb-1.5 block">Phone / WhatsApp *</Label>
+                  <Input
+                    id="ship_phone"
+                    type="tel"
+                    value={shippingAddress.phone}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, phone: e.target.value }))}
+                    placeholder="+91 98XXXXXXXX"
+                    className="bg-obsidian border-border-subtle text-linen"
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label htmlFor="ship_line1" className="text-[12px] text-stone mb-1.5 block">Address Line 1 *</Label>
+                  <Input
+                    id="ship_line1"
+                    value={shippingAddress.line1}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, line1: e.target.value }))}
+                    placeholder="House / Flat / Studio No., Building, Street"
+                    className="bg-obsidian border-border-subtle text-linen"
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label htmlFor="ship_line2" className="text-[12px] text-stone mb-1.5 block">Landmark / Area (Optional)</Label>
+                  <Input
+                    id="ship_line2"
+                    value={shippingAddress.line2}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, line2: e.target.value }))}
+                    placeholder="Apartment, Landmark, Locality"
+                    className="bg-obsidian border-border-subtle text-linen"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="ship_city" className="text-[12px] text-stone mb-1.5 block">City *</Label>
+                  <Input
+                    id="ship_city"
+                    value={shippingAddress.city}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, city: e.target.value }))}
+                    placeholder="e.g. Bengaluru"
+                    className="bg-obsidian border-border-subtle text-linen"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="ship_state" className="text-[12px] text-stone mb-1.5 block">State *</Label>
+                  <Input
+                    id="ship_state"
+                    value={shippingAddress.state}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, state: e.target.value }))}
+                    placeholder="e.g. Karnataka"
+                    className="bg-obsidian border-border-subtle text-linen"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="ship_postal_code" className="text-[12px] text-stone mb-1.5 block">PIN Code *</Label>
+                  <Input
+                    id="ship_postal_code"
+                    value={shippingAddress.postal_code}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, postal_code: e.target.value }))}
+                    placeholder="6-digit PIN code"
+                    className="bg-obsidian border-border-subtle text-linen"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="ship_country" className="text-[12px] text-stone mb-1.5 block">Country</Label>
+                  <Input
+                    id="ship_country"
+                    value={shippingAddress.country}
+                    onChange={(e) => setShippingAddress((p) => ({ ...p, country: e.target.value }))}
+                    className="bg-obsidian border-border-subtle text-linen"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Trust signals */}
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
-                { label: "ArtGuard verified" },
-                { label: "Secure payment" },
-                { label: "Ownership certificate" },
+                { label: "Free insured shipping" },
+                { label: "7-day return policy" },
+                { label: "Signed certificate" },
               ].map((item) => (
                 <div key={item.label} className="rounded-[8px] border border-border-subtle bg-surface-2 px-2 py-3">
                   <p className="text-[10px] leading-[1.5] text-[#666]">{item.label}</p>
@@ -711,7 +923,15 @@ title: "Acquisition Cancelled",
             </Button>
 
             <p className="text-center text-[11px] leading-[1.6] text-[#555]">
-              Payments are processed securely via Razorpay.
+              Payments are processed securely in INR via Razorpay. Need help?{" "}
+              <a
+                href={getWhatsAppEnquiryUrl("Hi Fameuxarte, I need assistance completing my checkout.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:underline"
+              >
+                Chat on WhatsApp
+              </a>
             </p>
           </div>
         </main>

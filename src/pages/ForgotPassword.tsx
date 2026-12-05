@@ -105,7 +105,7 @@ const ForgotPassword = () => {
 
       <div className="mt-6 text-center">
         <p className="text-[11px] text-[#555]">
-          Secured by ArtGuard - Your data is encrypted
+          Encrypted &amp; secure password recovery
         </p>
       </div>
     </AuthLayout>

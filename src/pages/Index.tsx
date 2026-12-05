@@ -18,8 +18,8 @@ const Index = () => {
     <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black">
       <div className="relative z-10">
         <SEO
-          title="Fameuxarte | Curated Art for Collectors & Investors"
-          description="Premium marketplace for authentic, investment-grade artworks. Discover custom-curated paintings, sculptures, and digital art from established and emerging artists worldwide."
+          title="Fameuxarte | Curated Original Art for Modern Homes, Offices & Interiors"
+          description="Discover hand-curated original paintings and artworks for modern homes, offices, and interior design projects. Free insured pan-India shipping and 7-day returns."
           canonicalUrl="/"
           ogImage="/og-image.jpg"
           type="website"

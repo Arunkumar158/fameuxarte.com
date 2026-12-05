@@ -39,7 +39,7 @@ const ArtworkCardWithImage = ({ artwork }: { artwork: {
         id: artwork.id,
         slug: artwork.slug,
         title: artwork.title,
-        artist: artwork.artist?.full_name || "Praveen Krishnan",
+        artist: artwork.artist?.full_name || "Independent Artist",
         price: artwork.price,
         image: imageUrl,
         status: artwork.status,
@@ -49,7 +49,12 @@ const ArtworkCardWithImage = ({ artwork }: { artwork: {
   );
 };
 
-export const useArtworks = (limit?: number) => {
+export interface ArtworkQueryFilters {
+  category?: string;
+  sort?: string;
+}
+
+export const useArtworks = (limit?: number, filters?: ArtworkQueryFilters) => {
   const {
     page,
     totalPages,
@@ -62,20 +67,24 @@ export const useArtworks = (limit?: number) => {
     limit: paginationLimit
   } = usePagination({ initialLimit: limit || 8 });
 
+  const category = filters?.category || "All works";
+  const sort = filters?.sort || "recent";
+
   const { data: artworks, isLoading: initialLoading } = useQuery({
-    queryKey: ["artworks", page],
+    queryKey: ["artworks", page, category, sort],
     queryFn: async () => {
       const { from, to } = calculateRange();
       setIsLoading(true);
       
       try {
-        const { data, error, count } = await supabase
+        let query = supabase
           .from("artworks")
           .select(`
             id,
             title,
             price,
             category,
+            style,
             description,
             image_path,
             slug,
@@ -86,15 +95,25 @@ export const useArtworks = (limit?: number) => {
             )
           `, { count: "exact" })
           .eq("status", "available")
-          .or("category.is.null,category.neq.Uncategorized")
-          .order("created_at", { ascending: false })
-          .range(from, to);
+          .or("category.is.null,category.neq.Uncategorized");
+
+        if (category && category !== "All works") {
+          query = query.or(`category.ilike.%${category}%,style.ilike.%${category}%`);
+        }
+
+        if (sort === "price_asc") {
+          query = query.order("price", { ascending: true });
+        } else if (sort === "price_desc") {
+          query = query.order("price", { ascending: false });
+        } else {
+          query = query.order("created_at", { ascending: false });
+        }
+
+        const { data, error, count } = await query.range(from, to);
         
         if (error) throw error;
         
-        if (count) {
-          setTotalItems(count);
-        }
+        setTotalItems(count ?? 0);
         
         return data || [];
       } finally {

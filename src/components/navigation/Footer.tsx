@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Facebook, Instagram, Linkedin, Twitter, Youtube, LifeBuoy, HelpCircle } from "lucide-react";
+import { ArrowRight, Facebook, Instagram, Linkedin, Twitter, Youtube, LifeBuoy } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const footerSections = [
   {
@@ -70,6 +73,50 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
+  const { toast } = useToast();
+
+  const handleNewsletterSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!email || !email.includes("@")) {
+      toast({
+        variant: "destructive",
+        title: "Invalid email",
+        description: "Please enter a valid email address.",
+      });
+      return;
+    }
+
+    setIsSubscribing(true);
+    try {
+      const { error } = await supabase.from("support_messages").insert([
+        {
+          name: "Newsletter Subscriber",
+          email,
+          subject: "Newsletter Subscription",
+          message: `Subscribed to Fameuxarte curated updates from footer: ${email}`,
+        },
+      ]);
+      if (error) throw error;
+
+      setNewsletterEmail("");
+      toast({
+        title: "Subscribed!",
+        description: "You'll receive our curated artwork drops and styling guides.",
+      });
+    } catch {
+      toast({
+        variant: "destructive",
+        title: "Subscription failed",
+        description: "Please try again in a moment.",
+      });
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
   return (
     <footer className="border-t border-border-faint bg-obsidian px-4 sm:px-6">
       <div className="mx-auto max-w-6xl py-12 sm:py-14">
@@ -108,17 +155,17 @@ const Footer = () => {
               Fameuxarte
             </Link>
             <p className="max-w-[330px] text-[13px] leading-[1.8] text-[#666]">
-              ArtGuard verified originals from personally vetted contemporary artists, curated for collectors building with taste and conviction.
+              Hand-curated original paintings from personally vetted contemporary artists, tailored for modern homes, offices, and interior designers.
             </p>
 
             <div className="mt-6 grid max-w-[330px] grid-cols-2 gap-x-6 gap-y-4 border-t border-border-faint pt-5">
               <div>
-                <div className="mb-[2px] text-[15px] font-medium tracking-[-0.02em] text-linen">AI Analysis</div>
-                <div className="text-[11px] text-[#555]">ArtGuard Protection</div>
+                <div className="mb-[2px] text-[15px] font-medium tracking-[-0.02em] text-linen">Free Shipping</div>
+                <div className="text-[11px] text-[#555]">Insured pan-India</div>
               </div>
               <div>
-                <div className="mb-[2px] text-[15px] font-medium tracking-[-0.02em] text-verified">Verified</div>
-                <div className="text-[11px] text-[#555]">Artist Identity</div>
+                <div className="mb-[2px] text-[15px] font-medium tracking-[-0.02em] text-verified">7-Day Returns</div>
+                <div className="text-[11px] text-[#555]">Damage &amp; mismatch</div>
               </div>
             </div>
           </div>
@@ -142,22 +189,27 @@ const Footer = () => {
 
           <div>
             <h2 className="mb-4 text-[11px] font-normal uppercase tracking-[0.14em] text-[#555]">
-              Collector notes
+              Curated updates
             </h2>
             <p className="mb-4 text-[13px] leading-[1.8] text-[#666]">
-              Receive new collection drops, ArtGuard updates, and artist stories.
+              Receive new collection drops, room-styling guides, and artist stories.
             </p>
-            <form className="flex gap-2" onSubmit={(event) => event.preventDefault()}>
+            <form className="flex gap-2" onSubmit={handleNewsletterSubmit}>
               <input
                 type="email"
                 aria-label="Email address"
                 placeholder="Email address"
-                className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#161616] px-4 py-[10px] text-[13px] text-white outline-none transition-colors placeholder:text-stone-500 focus:border-white/30 focus:bg-[#1a1a1a]"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                required
+                disabled={isSubscribing}
+                className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#161616] px-4 py-[10px] text-[13px] text-white outline-none transition-colors placeholder:text-stone-500 focus:border-white/30 focus:bg-[#1a1a1a] disabled:opacity-50"
               />
               <button
                 type="submit"
                 aria-label="Subscribe"
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-white text-black transition-all hover:bg-stone-200 hover:scale-105 active:scale-95"
+                disabled={isSubscribing}
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-white text-black transition-all hover:bg-stone-200 hover:scale-105 active:scale-95 disabled:opacity-50"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>

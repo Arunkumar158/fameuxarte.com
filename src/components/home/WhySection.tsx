@@ -1,20 +1,20 @@
-import { ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { ShieldCheck, Truck, MessageCircle } from "lucide-react";
 
 const reasons = [
   {
-    title: "Trust-first platform",
-    body: "Every artwork is reviewed by ArtGuard before listing. You collect with confidence, not hope.",
+    title: "Hand-curated originals",
+    body: "Every artist is vetted and every piece ships with a signed Certificate of Authenticity — never mass-produced prints.",
     icon: ShieldCheck,
   },
   {
-    title: "Investment intelligence",
-    body: "AI-driven price insights help you understand the value trajectory of emerging artists.",
-    icon: TrendingUp,
+    title: "Free insured shipping & 7-day returns",
+    body: "Shipping and transit insurance are built into the listed price. Protected by our 7-day damage or mismatch return policy.",
+    icon: Truck,
   },
   {
-    title: "Direct from artists",
-    body: "No intermediaries. Your acquisition goes straight to the creator - fairly priced, fully transparent.",
-    icon: Users,
+    title: "Free wall-styling advice",
+    body: "Not sure what fits your wall or client project? Message our curation team on WhatsApp for tailored recommendations.",
+    icon: MessageCircle,
   },
 ];
 
@@ -23,7 +23,7 @@ const WhySection = () => {
     <section className="bg-transparent px-6 py-12">
       <div className="mx-auto max-w-6xl">
         <h2 className="mb-7 text-center text-[22px] font-medium tracking-[-0.015em] text-linen">
-          Why collectors choose Fameuxarte
+          Why homeowners & designers choose Fameuxarte
         </h2>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">

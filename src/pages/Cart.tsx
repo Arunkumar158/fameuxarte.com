@@ -48,7 +48,7 @@ const CartItemRow = ({ item, onRemove, onUpdateQuantity }: CartItemProps) => {
       <div className="min-w-0">
         <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[rgba(74,157,111,0.3)] bg-[rgba(74,157,111,0.1)] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.1em] text-verified">
           <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-          Reserved artwork
+          Original 1-of-1
         </div>
         <h2 className="mb-2 line-clamp-2 text-[20px] font-medium tracking-[-0.02em] text-linen">
           <Link to={`/artworks/${item.artwork_id}`} className="transition-colors hover:text-gold">
@@ -56,35 +56,15 @@ const CartItemRow = ({ item, onRemove, onUpdateQuantity }: CartItemProps) => {
           </Link>
         </h2>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#666]">
-          <span>Unit value: <span className="text-stone"><Price amount={item.artwork.price} /></span></span>
-          <span>Line total: <span className="text-linen"><Price amount={lineTotal} /></span></span>
+          <span>Price: <span className="text-stone"><Price amount={item.artwork.price} /></span></span>
+          <span>Shipping: <span className="text-verified">Free Insured</span></span>
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-3 md:justify-end">
-        <div className="flex h-10 items-center rounded-[6px] border border-border-subtle bg-obsidian">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-10 w-10 rounded-[6px] text-[#666] hover:bg-surface-3 hover:text-gold"
-            onClick={() => onUpdateQuantity(item.id, Math.max(1, item.quantity - 1))}
-            aria-label={`Decrease quantity for ${item.artwork.title}`}
-          >
-            <Minus className="h-4 w-4" aria-hidden="true" />
-          </Button>
-          <span className="flex h-10 min-w-10 items-center justify-center border-x border-border-subtle px-3 text-[13px] font-medium text-linen">
-            {item.quantity}
-          </span>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-10 w-10 rounded-[6px] text-[#666] hover:bg-surface-3 hover:text-gold"
-            onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-            aria-label={`Increase quantity for ${item.artwork.title}`}
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </div>
+        <span className="rounded-[6px] border border-border-subtle bg-obsidian px-3 py-2 text-[12px] text-[#888]">
+          Qty: 1
+        </span>
 
         <Button
           variant="ghost"
@@ -166,7 +146,7 @@ const Cart = () => {
                 <div className="mb-1 text-[22px] font-medium tracking-[-0.02em] text-gold">
                   <Price amount={total} />
                 </div>
-                <div className="text-[11px] text-[#666]">Total investment</div>
+                <div className="text-[11px] text-[#666]">Order total</div>
               </div>
             </div>
           </div>
@@ -214,15 +194,15 @@ const Cart = () => {
 
                 <div className="space-y-3 text-[13px]">
                   <div className="flex items-center justify-between text-stone">
-                    <span>Reserved artworks</span>
+                    <span>Selected artworks</span>
                     <span className="text-linen">{items.length}</span>
                   </div>
                   <div className="flex items-center justify-between text-stone">
-                    <span>Total quantity</span>
-                    <span className="text-linen">{totalQuantity}</span>
+                    <span>Insured shipping</span>
+                    <span className="text-verified">Free</span>
                   </div>
                   <div className="flex items-center justify-between border-t border-t-[0.5px] border-border-faint pt-4 text-stone">
-                    <span>Total investment</span>
+                    <span>Total</span>
                     <span className="text-[22px] font-semibold tracking-[-0.02em] text-gold">
                       <Price amount={total} />
                     </span>
@@ -230,7 +210,7 @@ const Cart = () => {
                 </div>
 
                 <Button asChild size="lg" className="mt-6 h-11 w-full rounded-[6px] bg-gold text-[12px] font-medium text-obsidian hover:bg-linen">
-                  <Link to="/checkout">Proceed to Secure Acquisition</Link>
+                  <Link to="/checkout">Proceed to Checkout</Link>
                 </Button>
 
                 <p className="mt-4 text-[11px] leading-[1.6] text-[#666]">

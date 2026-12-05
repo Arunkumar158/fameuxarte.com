@@ -1,3 +1,4 @@
+import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import HomeNav from "@/components/home/HomeNav";
@@ -9,6 +10,8 @@ import { Artist as DisplayArtist } from "@/components/artists/ArtistCard";
 import { usePagination } from "@/hooks/usePagination";
 
 const Artists = () => {
+  const [selectedMedium, setSelectedMedium] = useState("All artists");
+  const [selectedSort, setSelectedSort] = useState("collected");
   const {
     page,
     hasMore,
@@ -97,14 +100,38 @@ const Artists = () => {
     },
   });
 
-  const displayArtists: DisplayArtist[] = artists ?? [];
-  const verifiedCount = displayArtists.length;
+  const rawArtists: DisplayArtist[] = artists ?? [];
+  const displayArtists = useMemo(() => {
+    const filtered =
+      selectedMedium === "All artists"
+        ? rawArtists
+        : rawArtists.filter((a) =>
+            (a.medium || "").toLowerCase().includes(selectedMedium.toLowerCase())
+          );
+
+    const sorted = [...filtered];
+    if (selectedSort === "az") {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (selectedSort === "artworks") {
+      sorted.sort((a, b) => (b.artworkCount || 0) - (a.artworkCount || 0));
+    } else if (selectedSort === "collected") {
+      sorted.sort((a, b) => (b.collectedCount || 0) - (a.collectedCount || 0));
+    }
+    return sorted;
+  }, [rawArtists, selectedMedium, selectedSort]);
+
+  const verifiedCount = rawArtists.length;
 
   return (
     <div className="min-h-screen bg-obsidian">
       <HomeNav />
       <ArtistsHeader totalArtists={verifiedCount} verifiedCount={verifiedCount} />
-      <ArtistsFilterBar />
+      <ArtistsFilterBar
+        selectedMedium={selectedMedium}
+        onMediumChange={setSelectedMedium}
+        selectedSort={selectedSort}
+        onSortChange={setSelectedSort}
+      />
       {initialLoading ? (
         <div className="mx-auto max-w-6xl px-6 py-20">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

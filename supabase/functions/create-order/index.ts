@@ -23,6 +23,7 @@ interface OrderRequest {
   items: OrderItem[];
   totalAmount: number;
   orderId?: string;
+  shippingAddress?: Record<string, unknown>;
 }
 
 interface OrderResponse {
@@ -144,7 +145,7 @@ serve(async (req: Request) => {
       }))
     });
 
-    const { items, totalAmount: rawTotalAmount, orderId } = requestPayload;
+    const { items, totalAmount: rawTotalAmount, orderId, shippingAddress } = requestPayload;
 
     // Handle potential string-to-number conversion for totalAmount
     let totalAmount: number;
@@ -431,7 +432,8 @@ serve(async (req: Request) => {
         total_amount: totalAmount,
         status: 'pending',
         payment_status: 'pending',
-        razorpay_order_id: order.id
+        razorpay_order_id: order.id,
+        shipping_address: shippingAddress ?? null,
       })
       .select()
       .single();

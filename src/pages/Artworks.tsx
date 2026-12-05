@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import HomeNav from "@/components/home/HomeNav";
 import { useArtworks } from "@/components/ArtworkGrid";
 import ArtworksHeader from "@/components/artworks/ArtworksHeader";
@@ -21,19 +21,35 @@ const getDisplayImage = (imagePath?: string | null) => {
 };
 
 const Artworks = () => {
-  const { artworks = [], isLoading, page, totalPages, goToPage } = useArtworks();
+  const [selectedCategory, setSelectedCategory] = useState("All works");
+  const [selectedSort, setSelectedSort] = useState("recent");
+
+  const { artworks = [], isLoading, page, totalPages, goToPage } = useArtworks(12, {
+    category: selectedCategory,
+    sort: selectedSort,
+  });
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    goToPage(1);
+  };
+
+  const handleSortChange = (sort: string) => {
+    setSelectedSort(sort);
+    goToPage(1);
+  };
 
   const mappedArtworks: Artwork[] = artworks.map((artwork) => ({
     id: artwork.slug || artwork.id,
     title: artwork.title,
-    artist: artwork.artist?.full_name || "Praveen Krishnan",
+    artist: artwork.artist?.full_name || "Independent Artist",
     artistId: artwork.artist?.id,
     image: getDisplayImage(artwork.image_path),
     price: artwork.price,
     currency: "INR",
     medium: artwork.category || "Original artwork",
     verified: true,
-    available: true,
+    available: artwork.status === "available",
     stock: 1,
   }));
 
@@ -49,7 +65,12 @@ const Artworks = () => {
         availableCount={mappedArtworks.filter((artwork) => artwork.available).length || undefined}
         artistsCount={artistsCount}
       />
-      <ArtworksFilterBar />
+      <ArtworksFilterBar
+        selectedCategory={selectedCategory}
+        onCategoryChange={handleCategoryChange}
+        selectedSort={selectedSort}
+        onSortChange={handleSortChange}
+      />
       <ArtworksGrid artworks={mappedArtworks} loading={isLoading} />
       {totalPages > 1 && (
         <div className="py-8">

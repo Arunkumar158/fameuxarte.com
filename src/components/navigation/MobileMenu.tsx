@@ -54,7 +54,7 @@ const MobileMenu = ({ onClose }: MobileMenuProps) => {
     { label: "Collections", to: "/collections" },
     { label: "Artists", to: "/artists" },
     { label: "For Artists", to: "/for-artists" },
-    { label: "ArtGuard", to: "#artguard", action: () => alert("ArtGuard AI verification is coming soon.") },
+    { label: "Trust & Authenticity", to: "/trust" },
     { label: "Journal", to: "/blog" },
     { label: "Resources", to: "/resources" },
     { label: "Community", to: "/community" },
@@ -101,24 +101,15 @@ const MobileMenu = ({ onClose }: MobileMenuProps) => {
           <ul className="space-y-1">
             {navLinks.map((link) => (
               <li key={link.label}>
-                {link.action ? (
-                  <button
-                    onClick={() => { link.action(); onClose(); }}
-                    className="flex h-12 w-full text-left items-center rounded-[8px] px-4 text-[14px] font-medium transition-colors hover:bg-surface-2 hover:text-gold text-[#aaa]"
-                  >
-                    {link.label}
-                  </button>
-                ) : (
-                  <Link
-                    to={link.to}
-                    onClick={onClose}
-                    className={`flex h-12 w-full items-center rounded-[8px] px-4 text-[14px] font-medium transition-colors hover:bg-surface-2 hover:text-gold ${
-                      pathname === link.to ? "bg-surface-2 text-gold" : "text-[#aaa]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                )}
+                <Link
+                  to={link.to}
+                  onClick={onClose}
+                  className={`flex h-12 w-full items-center rounded-[8px] px-4 text-[14px] font-medium transition-colors hover:bg-surface-2 hover:text-gold ${
+                    pathname === link.to ? "bg-surface-2 text-gold" : "text-[#aaa]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
