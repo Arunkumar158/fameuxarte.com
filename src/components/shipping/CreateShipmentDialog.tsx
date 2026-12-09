@@ -68,7 +68,7 @@ export function CreateShipmentDialog({
   const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
   const [pickupDate, setPickupDate] = useState<string>(tomorrow);
   const [pickupNotes, setPickupNotes] = useState<string>(
-    "ArtGuard™ Sealed Package - Fragile Art Canvas. Do not bend."
+    "Fameuxarte Sealed Package - Fragile Art Canvas. Do not bend."
   );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -336,7 +336,7 @@ export function CreateShipmentDialog({
             </div>
           </div>
 
-          {/* ArtGuard Assurance */}
+          {/* Packaging Assurance */}
           <div className="bg-surface-2/40 border border-gold/20 rounded-xl p-3 flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-gold shrink-0" />
             <p className="text-xs text-stone">

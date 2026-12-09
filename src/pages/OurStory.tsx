@@ -312,7 +312,7 @@ const OurStory = () => {
         </div>
       </section>
 
-      {/* Section 6: What We Are Building Next */}
+      {/* Section 6: How Fameuxarte Works */}
       <section className="container py-20 md:py-32">
         <motion.div 
           initial="initial"
@@ -321,8 +321,8 @@ const OurStory = () => {
           variants={staggerChildren}
         >
           <motion.div variants={fadeIn} className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-serif mb-4 text-linen">What We Are Building Next</h2>
-            <p className="text-xl text-stone-300">Innovating the intersection of art and technology.</p>
+            <h2 className="text-3xl md:text-5xl font-serif mb-4 text-linen">Built for Real Homes &amp; Studios</h2>
+            <p className="text-xl text-stone-300">Connecting vetted contemporary artists directly with buyers and interior designers.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -333,9 +333,9 @@ const OurStory = () => {
                 <div className="w-16 h-16 rounded-2xl bg-[#161616] border border-white/[0.08] text-verified flex items-center justify-center mb-6 transform group-hover:-translate-y-1 transition-transform duration-500">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-serif mb-2 text-linen">ArtGuard™</h3>
-                <p className="text-xs font-medium text-gold mb-4 tracking-widest uppercase">AI Authentication</p>
-                <p className="text-stone-400 text-sm leading-relaxed">Standing as a shield for traditional creators by using AI to verify whether an artwork is genuinely handmade, digitally reproduced, or machine-generated.</p>
+                <h3 className="text-xl font-serif mb-2 text-linen">Human Curation</h3>
+                <p className="text-xs font-medium text-gold mb-4 tracking-widest uppercase">Vetted Originals</p>
+                <p className="text-stone-400 text-sm leading-relaxed">Every artist and artwork is personally reviewed by our curation team and ships with a signed Certificate of Authenticity.</p>
               </div>
             </motion.div>
 
@@ -346,9 +346,9 @@ const OurStory = () => {
                 <div className="w-16 h-16 rounded-2xl bg-[#161616] border border-white/[0.08] text-gold flex items-center justify-center mb-6 transform group-hover:-translate-y-1 transition-transform duration-500">
                   <TrendingUp className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-serif mb-2 text-linen">AI Pricing Engine</h3>
-                <p className="text-xs font-medium text-gold mb-4 tracking-widest uppercase">Smart Valuation</p>
-                <p className="text-stone-400 text-sm leading-relaxed">Empowering artists to demand what they are worth by translating complex market signals and demand insights into confident pricing strategies.</p>
+                <h3 className="text-xl font-serif mb-2 text-linen">Insured Delivery</h3>
+                <p className="text-xs font-medium text-gold mb-4 tracking-widest uppercase">7-Day Returns</p>
+                <p className="text-stone-400 text-sm leading-relaxed">Free insured pan-India shipping built into every price, backed by a 7-day return guarantee for transit damage or mismatch.</p>
               </div>
             </motion.div>
 
@@ -359,9 +359,9 @@ const OurStory = () => {
                 <div className="w-16 h-16 rounded-2xl bg-[#161616] border border-white/[0.08] text-stone-300 flex items-center justify-center mb-6 transform group-hover:-translate-y-1 transition-transform duration-500">
                   <Globe className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-serif mb-2 text-linen">Global Discovery</h3>
-                <p className="text-xs font-medium text-gold mb-4 tracking-widest uppercase">Worldwide Reach</p>
-                <p className="text-stone-400 text-sm leading-relaxed">Erasing borders so that a brilliant artist in a remote corner of the world can connect directly with a collector in a bustling metropolis.</p>
+                <h3 className="text-xl font-serif mb-2 text-linen">Wall-Styling Advice</h3>
+                <p className="text-xs font-medium text-gold mb-4 tracking-widest uppercase">For Homes &amp; Designers</p>
+                <p className="text-stone-400 text-sm leading-relaxed">Direct WhatsApp advisory and complimentary digital wall previews so homeowners and interior designers can buy with confidence.</p>
               </div>
             </motion.div>
           </div>

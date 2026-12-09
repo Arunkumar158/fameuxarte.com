@@ -347,7 +347,7 @@ export default function ArtistOrderDetails() {
                             {orderItem.shipping_provider || "National Express Courier"}
                           </span>
                           <Badge variant="outline" className="border-gold/30 text-gold text-[10px]">
-                            ArtGuard™ Insured
+                            Insured Transit
                           </Badge>
                         </div>
                       </div>

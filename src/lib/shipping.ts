@@ -251,7 +251,7 @@ async function createShipmentDirectDb(input: CreateShipmentInput) {
       status_label: "Shipment Created & AWB Assigned",
       location: "Artist Studio Pickup Desk",
       timestamp: now,
-      activity: `AWB ${awb} generated via ${input.courier_name}. Packaging inspected with ArtGuard™ seal.`,
+      activity: `AWB ${awb} generated via ${input.courier_name}. Packaging inspected and sealed for insured transit.`,
       is_completed: true,
       is_current: false,
     },

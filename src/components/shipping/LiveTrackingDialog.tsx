@@ -231,14 +231,14 @@ export function LiveTrackingDialog({
                 </div>
               </div>
 
-              {/* ArtGuard™ Assurance Strip */}
+              {/* Transit Assurance Strip */}
               <div className="bg-surface-2/60 border border-gold/20 rounded-xl p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center text-gold shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="text-xs font-medium text-linen">ArtGuard™ Protected Transit</h5>
+                    <h5 className="text-xs font-medium text-linen">Insured Art Transit</h5>
                     <p className="text-[11px] text-stone">
                       Insured against transit damage with climate-sealed and edge-reinforced packaging.
                     </p>
