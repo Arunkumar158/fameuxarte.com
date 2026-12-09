@@ -1,5 +1,5 @@
 import React from "react";
-import Navbar from "@/components/navigation/Navbar";
+import HomeNav from "@/components/home/HomeNav";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 
@@ -23,9 +23,9 @@ export function LegalLayout({ children }: LegalLayoutProps) {
 
   return (
     <div className="min-h-screen bg-obsidian text-linen flex flex-col">
-      <Navbar />
+      <HomeNav />
       
-      <div className="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div className="flex-grow pt-10 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Breadcrumb */}
         <nav className="flex items-center text-sm text-[#888] mb-8" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-gold transition-colors">Home</Link>
